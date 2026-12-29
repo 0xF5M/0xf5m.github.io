@@ -1,0 +1,21 @@
+/* Personal horizons: three stages within the existing Digital Universe narrative. */
+.horizon-vision{margin:clamp(32px,5vw,64px) 0 28px}
+.horizon-heading{display:grid;grid-template-columns:1fr minmax(220px,.62fr);gap:20px;align-items:end;margin-bottom:26px}
+.horizon-heading h3{font-size:clamp(30px,4.2vw,55px);letter-spacing:-.04em;line-height:1.25;margin:8px 0 0;color:var(--text)}
+.horizon-heading>p{color:var(--muted);font-size:16px;line-height:1.7;margin:0}
+.horizon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
+.horizon-card{--horizon:#00d9c0;position:relative;min-width:0;isolation:isolate;background:linear-gradient(168deg,#122b3b 0%,#101c2b 35%,#0d1827 100%);border:1px solid #30495b;border-top:2px solid var(--horizon);border-radius:15px;padding:clamp(18px,2.1vw,28px);display:flex;flex-direction:column;overflow:hidden}
+.horizon-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--horizon) 14%,transparent),transparent 49%)}
+.horizon-2030{--horizon:#77bce9}.horizon-2035{--horizon:#d4af77}
+.horizon-year{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:96px;text-align:left;direction:ltr}
+.horizon-year span{font:800 clamp(44px,4.8vw,67px)/1 var(--mono);letter-spacing:-.07em;color:var(--horizon)}
+.horizon-year small{font:600 12px/1.5 var(--mono);letter-spacing:.035em;white-space:normal;color:var(--horizon)}
+.horizon-card h3{font-size:clamp(21px,2vw,27px);line-height:1.4;margin:12px 0 10px;min-height:2.8em}
+.horizon-purpose{color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 16px;min-height:5.1em}
+.horizon-goals{margin:0;display:flex;flex-direction:column;gap:0}
+.horizon-goals div{border-top:1px solid #30495b80;padding:16px 0 0;margin-top:16px}
+.horizon-goals dt{font-size:17px;font-weight:700;line-height:1.5;color:var(--horizon);margin:0 0 6px}
+.horizon-goals dd{font-size:16px;color:var(--muted);line-height:1.75;margin:0;overflow-wrap:anywhere}
+#journey .vision-standalone{padding:clamp(20px,3.2vw,36px);margin-top:22px;border-inline-start:3px solid #00d9c0}
+#journey .vision-standalone h3{font-size:clamp(22px,2.7vw,30px)}
+@media(max-width:870px){.horizon-grid{grid-template-columns:1fr}.horizon-heading{grid-template-columns:1fr;gap:10px}.horizon-card h3,.horizon-purpose{min-height:0}.horizon-year{min-height:0;gap:6px}.horizon-card{padding:22px}.horizon-goals div{padding-top:14px;margin-top:14px}}

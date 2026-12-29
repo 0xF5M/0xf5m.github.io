@@ -1,0 +1,71 @@
+/* Scoped functional OS layer. Retains V3.6/Phase 03 layout and permanent dark palette. */
+.os3-desktop .os4-app[hidden],.os3-desktop .os4-toast[hidden]{display:none!important}
+.os3-desktop .os4-app{font-size:16px;line-height:1.65;color:var(--os-ink);min-width:0;overflow-wrap:anywhere}
+.os3-desktop .os4-app h1{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.3;letter-spacing:-.025em;margin:5px 0 10px;color:var(--os-ink)}
+.os3-desktop .os4-app h2{font-size:1.17rem;margin:24px 0 12px;line-height:1.5;color:var(--os-ink)}
+.os3-desktop .os4-app h3{font-size:1rem;line-height:1.5;margin:0 0 6px;color:var(--os-ink)}
+.os3-desktop .os4-app p{font-size:1rem;line-height:1.7;color:var(--os-muted);margin:0 0 14px}
+.os3-desktop .os4-app .eyebrow{font:700 .75rem var(--mono);color:var(--os-cyan);letter-spacing:.06em;direction:ltr;text-align:start}
+.os3-desktop .os4-app .lead{font-size:1rem;line-height:1.75}
+.os3-desktop .os4-app .project-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:20px}
+.os3-desktop .os4-app .project-cover{min-width:0}
+.os3-desktop .os4-app .feature-art{min-height:135px;padding:14px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 90% 10%,#267c9b55,transparent 75%),repeating-linear-gradient(0deg,#4d8bb10e 0 1px,transparent 1px 19px),repeating-linear-gradient(90deg,#4d8bb10e 0 1px,transparent 1px 19px),#091a2d;border:1px solid var(--os-border);border-radius:8px;text-align:start;direction:ltr}
+.os3-desktop .os4-app .feature-art .art-label{font:700 10px/1.5 var(--mono);color:var(--os-cyan);letter-spacing:.05em;z-index:1}
+.os3-desktop .os4-app .art-value{font:800 clamp(1.2rem,2.8vw,2.4rem)/1.3 var(--mono);color:var(--os-ink);z-index:1}
+.os3-desktop .os4-app .art-sub{font:11px/1.45 var(--mono);color:var(--os-muted);z-index:1}
+.os3-desktop .os4-app .art-motif{width:100px;height:100px;border:1px solid #5cb3e344;border-radius:50%;position:absolute;inset:5px 8px auto auto;box-shadow:0 0 15px #69d9ff22,inset 0 0 20px #69d9ff15;opacity:.7}
+.os3-desktop .os4-app .project-status,.os3-desktop .os4-app .pill,.os3-desktop .os4-app .tag{display:inline-block;padding:5px 8px;font-size:.77rem;border:1px solid var(--os-border);border-radius:6px;color:var(--os-cyan);background:#57b7ec0b}
+.os3-desktop .os4-app .metric-grid,.os3-desktop .os4-app .item-grid,.os3-desktop .os4-app .project-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 17px}
+.os3-desktop .os4-app .item-grid,.os3-desktop .os4-app .project-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.os3-desktop .os4-app .metric,.os3-desktop .os4-app .content-item{padding:14px;background:#12253ad9;border:1px solid var(--os-border);border-radius:9px;min-width:0}
+.os3-desktop .os4-app .metric strong{font:800 clamp(1.15rem,2vw,1.7rem) var(--mono);color:var(--os-cyan);display:block;direction:ltr}
+.os3-desktop .os4-app .metric small{display:block;color:var(--os-muted);font-size:.83rem;margin-top:5px}
+.os3-desktop .os4-app .content-item p{font-size:.94rem;margin-bottom:9px}
+.os3-desktop .os4-app .tag{margin:3px 2px}
+.os3-desktop .os4-app .progress-bar{height:7px;background:#07111d;border-radius:8px;overflow:hidden;margin:12px 0}
+.os3-desktop .os4-app .progress-bar i{display:block;height:100%;background:linear-gradient(90deg,#3483af,#48dce8);border-radius:8px}
+.os3-desktop .os4-app .meta-note{font-size:.85rem;color:var(--os-muted);padding:10px 0}
+.os3-desktop .os4-app .timeline{display:grid;gap:10px;margin:15px 0}
+.os3-desktop .os4-app .timeline-item{padding:13px 15px;border:1px solid var(--os-border);border-inline-start:2px solid var(--os-cyan);border-radius:8px;background:#15283d}
+.os3-desktop .os4-app .timeline-item strong{color:var(--os-cyan);display:block;font-size:.95rem;margin-bottom:5px}
+.os3-desktop .os4-app .timeline-item p{margin:0;font-size:.93rem}
+.os3-desktop .os4-app .primary-btn,.os3-desktop .os4-app .secondary-btn,.os3-desktop .os4-app .filter,.os3-desktop .os4-app .sticker-actions button,.os3-desktop .os4-app .sticker-add,.os3-desktop .os4-app .terminal-form button{min-height:40px;border:1px solid var(--os-border);border-radius:8px;padding:8px 13px;font-size:.91rem;font-weight:650;cursor:pointer;color:#dceafa;background:#152d44}
+.os3-desktop .os4-app .primary-btn,.os3-desktop .os4-app .terminal-form button{color:#08212b;background:var(--os-cyan);border-color:transparent}
+.os3-desktop .os4-app .filter.selected{color:var(--os-cyan);border-color:var(--os-cyan)}
+.os3-desktop .os4-app button:disabled{opacity:.35;cursor:not-allowed}
+.os3-desktop .os4-app .actions,.os3-desktop .os4-app .resume-actions,.os3-desktop .os4-app .filters,.os3-desktop .os4-app .sticker-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.os3-desktop .os4-app .feature-card{background:#10243a;border:1px solid var(--os-border);border-radius:10px;padding:0;overflow:hidden;text-align:start;min-width:0;color:var(--os-ink)}
+.os3-desktop .os4-app .feature-card:hover{border-color:var(--os-cyan)}
+.os3-desktop .os4-app .feature-info{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px}
+.os3-desktop .os4-app .feature-info strong,.os3-desktop .os4-app .feature-info small{display:block;line-height:1.5}
+.os3-desktop .os4-app .feature-info small{color:var(--os-muted);font-size:.79rem}
+.os3-desktop .os4-app .feature-open{color:var(--os-cyan)}
+.os3-desktop .os4-app .profile-top,.os3-desktop .os4-app .contact-id,.os3-desktop .os4-app .notes-header{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.os3-desktop .os4-app .profile-top{justify-content:flex-start}
+.os3-desktop .os4-app .avatar{display:grid;place-items:center;background:#1c3d59;border:1px solid var(--os-border);border-radius:13px;width:80px;height:80px}
+.os3-desktop .os4-app .avatar .mark{font:900 25px var(--mono);color:var(--os-ink);direction:ltr}.os3-desktop .os4-app .avatar .mark span{color:var(--os-cyan)}
+.os3-desktop .os4-app .contact-id{padding:15px;border:1px solid var(--os-border);border-radius:10px;background:#15283d}
+.os3-desktop .os4-app .contact-id strong,.os3-desktop .os4-app .contact-id small{display:block}
+.os3-desktop .os4-app .contact-id strong{font:800 24px var(--mono);color:var(--os-cyan)}
+.os3-desktop .os4-app .contact-id small,.os3-desktop .os4-app .notes-status{font-size:.85rem;color:var(--os-muted)}
+.os3-desktop .os4-app .notes-area{display:block;width:100%;min-height:220px;resize:vertical;padding:14px;color:var(--os-ink);background:#091727;border:1px solid #52789678;border-radius:10px;font:inherit;line-height:1.9}
+.os3-desktop .os4-app .terminal-view{background:#07111d;border:1px solid var(--os-border);border-radius:10px;font-family:var(--mono);overflow:hidden}
+.os3-desktop .os4-app .terminal-output{padding:15px;height:240px;overflow:auto;white-space:pre-wrap;font:14px/1.65 var(--mono);color:#d0e9f3;overflow-wrap:anywhere}
+.os3-desktop .os4-app .terminal-line.command{color:var(--os-cyan);margin-top:9px}.os3-desktop .os4-app .terminal-line.warning{color:#e5bf82}
+.os3-desktop .os4-app .terminal-form{display:flex;gap:8px;align-items:center;padding:10px;border-top:1px solid var(--os-border);font:14px var(--mono);color:var(--os-cyan)}
+.os3-desktop .os4-app .terminal-form input{flex:1;min-width:0;max-width:100%;font:16px var(--mono);padding:7px;border:1px solid var(--os-border);border-radius:5px;color:var(--os-ink);background:#0d1e30}
+.os3-desktop .os4-app .workshop-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(160px,1fr);gap:14px;align-items:start}
+.os3-desktop .os4-app .canvas-board{min-width:0}.os3-desktop .os4-app canvas{display:block;width:100%;height:auto;max-width:100%;border:1px solid var(--os-border);border-radius:8px;touch-action:none}
+.os3-desktop .os4-app .sticker-panel{display:flex;flex-direction:column;gap:8px;min-width:0}
+.os3-desktop .os4-app .sticker-panel p{font-size:.85rem;margin:0}.os3-desktop .os4-app .sticker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.os3-desktop .os4-app .sticker-add{padding:8px 6px;font:700 12px var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.os3-desktop .os4-app .sticker-actions{margin:0;gap:5px}.os3-desktop .os4-app .sticker-actions button{min-width:38px;padding:8px}
+.os3-desktop .os4-open:not(.os3-selected).os3-dock-button::after{content:"";width:5px;height:5px;position:absolute;bottom:3px;border-radius:50%;background:var(--os-cyan)}
+.os3-desktop .os4-toast{position:absolute;z-index:6;inset-inline-end:18px;bottom:76px;padding:12px 16px;max-width:calc(100% - 36px);background:#142f45;color:var(--os-ink);border:1px solid #48dce8;border-radius:9px;box-shadow:0 12px 32px #0009;font-size:14px}
+.os3-desktop.os3-expanded .os3-window-header{cursor:grab}.os3-desktop.os3-expanded .os3-window-header.os4-dragging{cursor:grabbing}
+.os3-desktop.os4-maximized .os3-sidebar,.os3-desktop.os4-maximized .os3-masthead{display:none}.os3-desktop.os4-maximized .os3-workspace{grid-template-columns:minmax(0,1fr);display:flex}.os3-desktop.os4-maximized .os3-main{padding:12px;max-width:none;margin:0;flex:1}.os3-desktop.os4-maximized .os3-window{flex:1;min-height:0}
+.os3-desktop .os3-window-body{max-height:580px;overflow:auto;scrollbar-color:#3d7595 #0d1a2c}
+.os3-desktop.os3-expanded .os3-main{margin:0 auto;align-self:start}
+.os3-desktop.os3-expanded .os3-window-body{max-height:min(68dvh,820px)}
+.os3-desktop.os4-maximized .os3-window-body{max-height:none;overflow:auto}
+@media(max-width:720px){.os3-desktop .os4-app .project-top,.os3-desktop .os4-app .workshop-layout{grid-template-columns:1fr}.os3-desktop .os4-app .item-grid,.os3-desktop .os4-app .project-list{grid-template-columns:1fr}.os3-desktop .os4-app .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.os3-desktop .os4-app .metric{padding:8px}.os3-desktop .os4-app .metric strong{font-size:1.02rem}.os3-desktop .os4-app .metric small{font-size:.73rem}.os3-desktop .os4-app .terminal-output{height:200px}.os3-desktop .os3-window-body{max-height:520px}.os3-desktop .os3-window-actions{gap:3px}.os3-desktop .os3-dock{justify-content:start}.os3-desktop .os4-app .feature-art{min-height:100px}.os3-desktop .os4-app .notes-area{min-height:150px}}
