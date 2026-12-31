@@ -49,27 +49,11 @@ contact:()=> 'GitHub: https://github.com/0xF5M',
 f5m:()=>t('وجدت السر!\nLEARN → BUILD → OWN → COMPOUND → FREEDOM','You found the Easter egg!\nLEARN → BUILD → OWN → COMPOUND → FREEDOM')
 };
 const scenes=$$('.scene');
-const music=$('#bgMusic');
-music.volume=.55;
-function startMusic(){
- if(!music.paused)return;
- music.play().catch(()=>{});
-}
-function unlockMusic(){
- startMusic();
-}
-music.addEventListener('playing',()=>{
- document.removeEventListener('click',unlockMusic,true);
- document.removeEventListener('keydown',unlockMusic,true);
-},{once:true});
-document.addEventListener('click',unlockMusic,true);
-document.addEventListener('keydown',unlockMusic,true);
-startMusic();
 function tone(){}
 function activate(id){active=id;$$('#nav button,#menuNav button').forEach(b=>{b.classList.toggle('active',b.dataset.target===id);if(b.dataset.target===id)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')})}
 function renderNav(){for(const parent of [$('#nav'),$('#menuNav')]){parent.replaceChildren();scenes.forEach(s=>{let b=document.createElement('button');b.dataset.target=s.id;b.textContent=lang==='ar'?s.dataset.arName:s.dataset.enName;b.onclick=()=>go(s.id);parent.append(b)})}activate(active)}
 function closeMenu(){$('#menuPanel').hidden=true;$('#menuButton').setAttribute('aria-expanded','false')}
-function enter(){startMusic();if(entered)return;entered=true;$('#intro').classList.add('gone');setTimeout(()=>$('#intro').hidden=true,reduced?0:620);document.body.style.overflow='';$('#main').inert=false;$('.header').inert=false;$('.hero-copy').classList.add('visible');$('.orb-stage').classList.add('visible');tone()}
+function enter(){if(entered)return;entered=true;$('#intro').classList.add('gone');setTimeout(()=>$('#intro').hidden=true,reduced?0:620);document.body.style.overflow='';$('#main').inert=false;$('.header').inert=false;$('.hero-copy').classList.add('visible');$('.orb-stage').classList.add('visible');tone()}
 function go(id){if(!entered)enter();document.getElementById(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});activate(id);closeMenu();tone()}
 function updateLanguage(){document.documentElement.lang=lang;document.documentElement.dir=t('rtl','ltr');$('#lang').textContent=t('EN','ع');$$('[data-ar][data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.title=t('F5M Digital Universe — عالم فهد الرقمي','F5M Digital Universe — Fahad');renderNav();renderRoom();renderLabs();renderSkills();renderCommands();save('language',lang)}
 function updateTheme(){document.documentElement.dataset.theme='dark';window.F5MGlobe?.redraw()}
