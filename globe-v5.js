@@ -69,7 +69,7 @@ function drawFallback(){if(!fallbackCanvas)return;ctx=ctx||fallbackCanvas.getCon
  const rotate=(x,y,z)=>{const xx=cy*x+sy*z,zz=-sy*x+cy*z;return [half+xx*scale,half-(cp*y-sp*zz)*scale,sp*y+cp*zz]};
  for(const b of batches){const [r,g,blue,a]=b.c;ctx.strokeStyle=ctx.fillStyle='rgba('+[Math.round(r*255),Math.round(g*255),Math.round(blue*255),a].join(',')+')';ctx.lineWidth=Math.max(.6,size/560);ctx.beginPath();for(let i=0;i<b.v.length;i+=b.points?3:6){const p=rotate(b.v[i],b.v[i+1],b.v[i+2]);if(p[2]<0&&!b.orbit)continue;if(b.points){const radius=b.size*size/800;ctx.moveTo(p[0]+radius,p[1]);ctx.arc(p[0],p[1],radius,0,Math.PI*2)}else{const q=rotate(b.v[i+3],b.v[i+4],b.v[i+5]);if(q[2]<0&&!b.orbit)continue;ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1])}}b.points?ctx.fill():ctx.stroke()} }
 function frame(now){if(!visible||document.hidden)return;if(!last)last=now;const dt=Math.min(100,now-last);last=now;
- if(!reduced.matches&&document.querySelector('#intro').classList.contains('gone'))yaw=(yaw+dt*.00065)%(2*Math.PI);
+ if(!reduced.matches)yaw=(yaw+dt*.00065)%(2*Math.PI);
  if(now-lastRender>=(ready?30:55)||reduced.matches){lastRender=now;updatePulses(now);ready?drawGL():drawFallback()}
  if(!reduced.matches)raf=requestAnimationFrame(frame)}
 function start(){cancelAnimationFrame(raf);last=lastRender=0;if(visible&&!document.hidden)raf=requestAnimationFrame(frame)}
