@@ -115,16 +115,17 @@ function restoreSize(){maximized=false;tx=0;ty=0;root.classList.remove('os4-maxi
 function maximize(){if(!current)return;maximized=!maximized;if(maximized&&!expanded)toggleExpand(true);root.classList.toggle('os4-maximized',maximized);get('os3-window-max').textContent=maximized?'▣':'□';get('os3-window-max').setAttribute('aria-label',maximized?txt('استعادة الحجم','Restore size'):txt('تكبير التطبيق','Maximize app'));win.style.transform='';tx=0;ty=0}
 function toggleExpand(force){
  const next=typeof force==='boolean'?force:!expanded;if(next===expanded)return;
- if(next){previousFocus=document.activeElement;placeholder=document.createComment('os-edition-position');root.before(placeholder);document.body.append(root);root.classList.add('os3-expanded');document.documentElement.classList.add('os3-fullscreen');root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');get('main').inert=true;document.querySelector('.header').inert=true;root.querySelector('[data-os3-expand]').focus({preventScroll:true})}
+ if(next){previousFocus=document.activeElement;placeholder=document.createComment('os-edition-position');root.before(placeholder);document.body.append(root);root.classList.add('os3-expanded');document.documentElement.classList.add('os3-fullscreen');root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');get('main').inert=true;document.querySelector('.header').inert=true;root.querySelector('[data-os3-back]').focus({preventScroll:true})}
  else{restoreSize();placeholder?.replaceWith(root);placeholder=null;root.classList.remove('os3-expanded');document.documentElement.classList.remove('os3-fullscreen');root.removeAttribute('role');root.removeAttribute('aria-modal');get('main').inert=false;document.querySelector('.header').inert=false;if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true})}
  expanded=next;
 }
 function story(id){if(expanded)toggleExpand(false);get(id)?.scrollIntoView({behavior:'smooth'})}
 document.addEventListener('click',e=>{
+ const launch=e.target.closest('[data-launch]');if(launch){previousFocus=launch;launch.focus({preventScroll:true});toggleExpand(true);openApp(launch.dataset.launch);return}
  const b=e.target.closest('[data-os3-app]');if(b&&root.contains(b)){openApp(b.dataset.os3App);return}
  const original=e.target.closest('[data-app]');if(original&&root.contains(original)){e.preventDefault();openApp(original.dataset.app);return}
  const link=e.target.closest('[data-os4-story]');if(link&&root.contains(link)){story(link.dataset.os4Story);return}
- if(e.target.closest('[data-os3-expand]')){toggleExpand();return}
+ if(e.target.closest('[data-os3-expand]')){toggleExpand();if(expanded&&!current)openApp('all');return}
  if(e.target.closest('[data-os3-back]')){if(expanded)toggleExpand(false);else story('home');return}
  if(e.target.closest('#os3-window-close'))closeApp();
  if(e.target.closest('#os3-window-min'))minimize();
@@ -142,5 +143,5 @@ header.addEventListener('pointermove',e=>{if(!drag)return;tx=Math.max(-48,Math.m
 function endDrag(){drag=null;header.classList.remove('os4-dragging')}
 header.addEventListener('pointerup',endDrag);header.addEventListener('pointercancel',endDrag);
 new MutationObserver(()=>{renderButtons();get('os3-window-min').setAttribute('aria-label',txt('تصغير التطبيق','Minimize app'));get('os3-window-close').setAttribute('aria-label',txt('إغلاق التطبيق','Close app'));get('os3-window-max').setAttribute('aria-label',maximized?txt('استعادة الحجم','Restore size'):txt('تكبير التطبيق','Maximize app'))}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-renderButtons();openApp('security');
+renderButtons();
 })();

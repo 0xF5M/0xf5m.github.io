@@ -1,3 +1,5 @@
-# F5M Digital Universe — V4.0
+# F5M Digital Universe — V5.0 Signature Edition
 
-Production release at https://0xf5m.github.io/. Integrated Story Mode and F5M OS. This repository contains only public static deployment files, not private source history, tests, or hosting credentials. SHA256SUMS identifies the 10 approved public assets. V3.6 is retained privately as the classic version. Source release: V4.0 (baf8d3b092e67300f6f7a856033c709171111fac). No live threat feed or external shell.
+https://0xf5m.github.io/
+
+Bilingual static portfolio with F5M OS, a guided visitor experience, recruiter profile and engineering lab walkthroughs. Simulations run locally in the browser. SHA256SUMS covers the 13 portfolio assets.

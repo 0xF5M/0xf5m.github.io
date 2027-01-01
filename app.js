@@ -53,21 +53,125 @@ function tone(){}
 function activate(id){active=id;$$('#nav button,#menuNav button').forEach(b=>{b.classList.toggle('active',b.dataset.target===id);if(b.dataset.target===id)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')})}
 function renderNav(){for(const parent of [$('#nav'),$('#menuNav')]){parent.replaceChildren();scenes.forEach(s=>{let b=document.createElement('button');b.dataset.target=s.id;b.textContent=lang==='ar'?s.dataset.arName:s.dataset.enName;b.onclick=()=>go(s.id);parent.append(b)})}activate(active)}
 function closeMenu(){$('#menuPanel').hidden=true;$('#menuButton').setAttribute('aria-expanded','false')}
-function enter(){if(entered)return;entered=true;$('#intro').classList.add('gone');setTimeout(()=>$('#intro').hidden=true,reduced?0:620);document.body.style.overflow='';$('#main').inert=false;$('.header').inert=false;$('.hero-copy').classList.add('visible');$('.orb-stage').classList.add('visible');tone()}
-function go(id){if(!entered)enter();document.getElementById(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});activate(id);closeMenu();tone()}
+function enter(){entered=true;$('.hero-copy').classList.add('visible')}
+function go(id){if(id==='labs')id='os-preview';if(!entered)enter();document.getElementById(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});activate(id);closeMenu();tone()}
 function updateLanguage(){document.documentElement.lang=lang;document.documentElement.dir=t('rtl','ltr');$('#lang').textContent=t('EN','ع');$$('[data-ar][data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.title=t('F5M Digital Universe — عالم فهد الرقمي','F5M Digital Universe — Fahad');renderNav();renderRoom();renderLabs();renderSkills();renderCommands();save('language',lang)}
 function updateTheme(){document.documentElement.dataset.theme='dark';window.F5MGlobe?.redraw()}
 function renderRoom(){const parent=$('#roomOptions');parent.replaceChildren();Object.entries(rooms).forEach(([id,r])=>{const b=document.createElement('button');b.textContent=t(...r.label);b.classList.toggle('selected',room===id);b.setAttribute('aria-pressed',String(room===id));b.onclick=()=>{room=id;renderRoom();tone();parent.querySelectorAll('button')[Object.keys(rooms).indexOf(id)]?.focus()};parent.append(b)});$$('[data-room]').forEach(b=>{b.classList.toggle('selected',b.dataset.room===room);b.setAttribute('aria-pressed',String(b.dataset.room===room))});const r=rooms[room];$('#roomDetail').innerHTML='<h3>'+t(...r.title)+'</h3><p>'+t(...r.desc)+'</p><button class="primary" id="roomGo">'+t('استكشف','Explore')+'</button>';$('#roomGo').onclick=()=>go(r.target)}
-function renderLabs(){simulationSerial++;const parent=$('#labMenu');parent.replaceChildren();labs.forEach((l,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(lab===i));b.innerHTML='<span>'+l.title+'</span><small>'+l.kind+'</small>';b.onclick=()=>{lab=i;renderLabs();tone();parent.children[i]?.focus()};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();lab=(i+(e.key==='ArrowLeft'?1:-1)+labs.length)%labs.length;renderLabs();parent.children[lab]?.focus()}};parent.append(b)});const l=labs[lab];$('#labPanel').innerHTML='<div><p class="eyebrow">'+l.kind+'</p><h3 dir="ltr">'+l.title+'</h3><p>'+t(l.ar,l.en)+'</p><ul>'+l.points.map(p=>'<li>'+t(...p)+'</li>').join('')+'</ul><p class="status-text">'+t('مشروع تعليمي؛ لا تُعرض بيانات خاصة.','Learning project; private data is not displayed.')+'</p></div><div class="sim"><div class="sim-top"><span>F5M SANDBOX</span><span>DEMO</span></div><div class="sim-log" id="simLog" aria-live="polite">'+t('جاهز لتشغيل المحاكاة.','Ready to run a simulation.')+'</div><button class="sim-run" id="simRun">'+t('شغّل المحاكاة','Run simulation')+'</button><small>'+t('محاكاة توضيحية فقط — ليست اختبارًا حيًا.','Illustrative simulation only — not a live test.')+'</small></div>';$('#simRun').onclick=()=>runSimulation()}
+function renderLabs(){simulationSerial++;const parent=$('#labMenu');parent.replaceChildren();labs.forEach((l,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(lab===i));b.innerHTML='<span>'+l.title+'</span><small>'+l.kind+'</small>';b.onclick=()=>{lab=i;renderLabs();tone();parent.children[i]?.focus()};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();lab=(i+(e.key==='ArrowLeft'?1:-1)+labs.length)%labs.length;renderLabs();parent.children[lab]?.focus()}};parent.append(b)});const l=labs[lab];$('#labPanel').innerHTML='<div><p class="eyebrow">'+l.kind+'</p><h3 dir="ltr">'+l.title+'</h3><p>'+t(l.ar,l.en)+'</p><ul>'+l.points.map(p=>'<li>'+t(...p)+'</li>').join('')+'</ul><p class="status-text">'+t('مشروع تعليمي؛ لا تُعرض بيانات خاصة.','Learning project; private data is not displayed.')+'</p></div><div class="sim"><div class="sim-top"><span>F5M SANDBOX</span><span>DEMO</span></div><div class="sim-log" id="simLog" aria-live="polite">'+t('جاهز لتشغيل المحاكاة.','Ready to run a simulation.')+'</div><button class="sim-run" id="simRun">'+t('شغّل المحاكاة','Run simulation')+'</button><small>'+t('محاكاة توضيحية فقط — ليست اختبارًا حيًا.','Illustrative simulation only — not a live test.')+'</small></div>';const open=document.createElement('button');open.className='fileLink';open.dataset.launch=['security','local','infra','academy'][lab];open.textContent=t('افتح الملف في F5M OS ↗','Open in F5M OS ↗');$('#labPanel').firstElementChild.append(open);$('#simRun').onclick=()=>runSimulation()}
 function runSimulation(){const s=++simulationSerial,l=labs[lab],log=$('#simLog'),button=$('#simRun');button.disabled=true;log.textContent='';tone();let i=0;function step(){if(s!==simulationSerial||!log.isConnected)return;log.textContent+=(i?'\n':'')+l.demo[i++];if(i<l.demo.length)setTimeout(step,reduced?0:360);else{button.disabled=false;button.textContent=t('أعد المحاكاة','Run again')}}step()}
-function renderSkills(){const parent=$('#treeBranches');parent.replaceChildren();branches.forEach(branch=>{const el=document.createElement('div');el.className='branch';el.innerHTML='<h3>'+t(...branch.title)+'</h3>';branch.nodes.forEach(n=>{let b=document.createElement('button');b.className='skill-node'+(skill===n.id?' selected':'');b.setAttribute('aria-pressed',String(skill===n.id));b.dataset.skillId=n.id;b.innerHTML='<i class="'+n.status+'"></i><span>'+n.name+'</span>';b.onclick=()=>{skill=n.id;renderSkills();tone();parent.querySelector('[data-skill-id="'+n.id+'"]')?.focus()};el.append(b)});parent.append(el)});const n=branches.flatMap(b=>b.nodes).find(n=>n.id===skill);$('#skillDetail').innerHTML='<span class="status-text">'+t(...states[n.status])+'</span><h3 dir="ltr">'+n.name+'</h3><p>'+t(...n.desc)+'</p><ul class="skill-topics">'+(skillTopics[n.id]||[]).map(x=>'<li>'+t(...x)+'</li>').join('')+'</ul>'}
+function renderSkills(){const parent=$('#treeBranches');parent.replaceChildren();const tracks=$('#tracks');tracks.replaceChildren();branches.forEach((branch,i)=>{const selected=branch.nodes.some(n=>n.id===skill),tab=document.createElement('button');tab.textContent=t(...branch.title);tab.setAttribute('aria-pressed',String(selected));tab.onclick=()=>{skill=branch.nodes[0].id;renderSkills();tracks.children[i].focus({preventScroll:true})};tracks.append(tab);if(!selected)return;const el=document.createElement('div');el.className='branch';el.innerHTML='<h3>'+t(...branch.title)+'</h3>';branch.nodes.forEach(n=>{let b=document.createElement('button');b.className='skill-node'+(skill===n.id?' selected':'');b.setAttribute('aria-pressed',String(skill===n.id));b.dataset.skillId=n.id;b.innerHTML='<i class="'+n.status+'"></i><span>'+n.name+'</span>';b.onclick=()=>{skill=n.id;renderSkills();tone();parent.querySelector('[data-skill-id="'+n.id+'"]')?.focus()};el.append(b)});parent.append(el)});const n=branches.flatMap(b=>b.nodes).find(n=>n.id===skill);$('#skillDetail').innerHTML='<span class="status-text">'+t(...states[n.status])+'</span><h3 dir="ltr">'+n.name+'</h3><p>'+t(...n.desc)+'</p><ul class="skill-topics">'+(skillTopics[n.id]||[]).map(x=>'<li>'+t(...x)+'</li>').join('')+'</ul>'}
 function renderCommands(){let p=$('#commands');p.replaceChildren();commands.forEach(cmd=>{let b=document.createElement('button');b.textContent=cmd;b.onclick=()=>{execute(cmd);$('#cmd').focus({preventScroll:true})};p.append(b)})}
 function appendEntry(cmd,response){const log=$('#terminalLog'),entry=document.createElement('div');entry.className='entry';if(cmd){let p=document.createElement('div');p.className='prompt';p.textContent='f5m $ '+cmd;entry.append(p)}let res=document.createElement('div');res.className='response';res.dir='auto';res.textContent=response;entry.append(res);log.append(entry);while(log.children.length>65)log.firstElementChild.remove();log.scrollTop=log.scrollHeight}
 function clear(){ $('#terminalLog').replaceChildren();appendEntry('',t('مرحبًا في الطرفية. اكتب help لاستعراض الأوامر.','Welcome to the shell. Type help for available commands.'))}
 function execute(input){let cmd=String(input).trim().toLowerCase();if(!cmd)return;history.push(cmd);history=history.slice(-40);historyIndex=history.length;$('#cmd').value='';tone();if(cmd==='clear'){clear();return}let response=Object.prototype.hasOwnProperty.call(commandInfo,cmd)?commandInfo[cmd]():t('الأمر غير معروف. اكتب help. الطرفية لا تنفّذ أوامر النظام.','Unknown command. Type help. This shell does not execute system commands.');appendEntry(cmd,response)}
-$('#enter').onclick=enter;$('#skipIntro').onclick=enter;const intro=$('#intro');let swipeY=null,swipeX=null;intro.addEventListener('pointerdown',e=>{swipeY=e.clientY;swipeX=e.clientX});intro.addEventListener('pointerup',e=>{if(swipeY!==null&&swipeY-e.clientY>55&&Math.abs(e.clientX-swipeX)<Math.max(90,(swipeY-e.clientY)*.85))enter();swipeY=swipeX=null});intro.addEventListener('pointercancel',()=>{swipeY=swipeX=null});intro.addEventListener('wheel',e=>{if(e.deltaY>18)enter()},{passive:true});$('#intro').addEventListener('keydown',e=>{if(e.key==='Escape')enter()});$('#lang').onclick=()=>{lang=t('en','ar');updateLanguage();tone()};$('#menuButton').onclick=()=>{let p=$('#menuPanel');p.hidden=!p.hidden;$('#menuButton').setAttribute('aria-expanded',String(!p.hidden))};$('#closeMenu').onclick=closeMenu;
+$('#lang').onclick=()=>{lang=t('en','ar');updateLanguage();tone()};$('#menuButton').onclick=()=>{let p=$('#menuPanel');p.hidden=!p.hidden;$('#menuButton').setAttribute('aria-expanded',String(!p.hidden))};$('#closeMenu').onclick=closeMenu;
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$$('[data-room]').forEach(b=>b.onclick=()=>{room=b.dataset.room;renderRoom();tone()});$('.brand').onclick=e=>{e.preventDefault();go('home')};$('#restart').onclick=()=>go('home');$('#clearTerminal').onclick=clear;$('#terminalForm').onsubmit=e=>{e.preventDefault();execute($('#cmd').value)};$('#cmd').onkeydown=e=>{if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);$('#cmd').value=history[historyIndex]||''}else if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(history.length,historyIndex+1);$('#cmd').value=history[historyIndex]||''}};document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();if(!entered)enter()}});
-let scheduled=false;window.addEventListener('scroll',()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(max>0?scrollY/max*100:0)+'%';let s=scenes.find(s=>{let r=s.getBoundingClientRect();return r.top<=innerHeight*.45&&r.bottom>innerHeight*.45});if(s&&s.id!==active)activate(s.id)})},{passive:true});
+let scheduled=false;window.addEventListener('scroll',()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,scrollY/max)):0)+')';let s=scenes.find(s=>{let r=s.getBoundingClientRect();return r.top<=innerHeight*.45&&r.bottom>innerHeight*.45});if(s&&s.id!==active)activate(s.id)})},{passive:true});
 if('IntersectionObserver'in window&&!reduced){const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.04});$$('.reveal').forEach(e=>observer.observe(e))}else $$('.reveal').forEach(e=>e.classList.add('visible'));
-document.body.style.overflow='hidden';$('#main').inert=true;$('.header').inert=true;updateTheme();updateLanguage();clear();
+updateTheme();updateLanguage();clear();enter();
 if(!reduced&&matchMedia('(pointer:fine)').matches){const r=$('#roomImage');r.addEventListener('pointermove',e=>{const b=r.getBoundingClientRect();r.style.setProperty('--room-x',((e.clientX-b.left)/b.width-.5)*7+'px');r.style.setProperty('--room-y',((e.clientY-b.top)/b.height-.5)*7+'px')});r.addEventListener('pointerleave',()=>{r.style.setProperty('--room-x','0px');r.style.setProperty('--room-y','0px')})}
+
+;(()=>{
+const dialog=$('#finder'),query=$('#query'),results=$('#matches');
+const keys=['ai-security','ollama','active-directory','academy'];
+const normalize=value=>value.toLowerCase().normalize('NFKD').replace(/[\u064b-\u065fـ]/g,'').replace(/ة/g,'ه').replace(/[-_\s/]+/g,' ').trim();
+function showTarget(el){
+ el.tabIndex=-1;
+ el.focus({preventScroll:true});
+ el.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
+}
+function project(i){
+ lab=i;renderLabs();showTarget($('#labs'));
+}
+function find(){
+ const all=[];
+ const add=(name,category,terms,open)=>all.push({name,category,terms:normalize(name+' '+terms),open});
+ scenes.forEach(s=>add(s.dataset[lang+'Name'],t('قسم','Section'),s.dataset.arName+' '+s.dataset.enName+' '+s.id+(s.id==='future'?' واتساب بريد github email contact':'')+(s.id==='journey'?' 2030 2027 2035':'') ,()=>showTarget(s)));
+ labs.forEach((l,i)=>add(l.title,t('مشروع','Project'),[l.ar,l.en,l.kind,['أمن الذكاء الاصطناعي','أولاما محلي','الشبكات البنية التحتية','الأكاديمية'][i]].join(' '),()=>project(i)));
+ branches.forEach(b=>b.nodes.forEach(n=>add(n.name,t('مهارة','Skill'),n.desc.join(' '),()=>{skill=n.id;renderSkills();showTarget($('#skillDetail'))})));
+ const q=normalize(query.value);
+ const hits=q?all.filter(a=>q.split(' ').every(k=>a.terms.includes(k))).sort((a,b)=>Number(normalize(b.name).startsWith(q))-Number(normalize(a.name).startsWith(q))):all.slice(0,scenes.length);
+ results.replaceChildren();results.scrollTop=0;
+ if(!hits.length){const msg=document.createElement('p');msg.textContent=t('ما لقيت نتيجة. جرّب الشبكات أو Python.','No matches. Try Networking or Python.');results.append(msg)}
+ hits.forEach(a=>{
+ const button=document.createElement('button'),label=document.createElement('bdi'),kind=document.createElement('small');
+ label.textContent=a.name;kind.textContent=a.category+' ↗';button.append(label,kind);
+ button.onclick=()=>{dialog.close();a.open()};results.append(button)
+ });
+}
+function openFinder(){
+ if(dialog.open||document.querySelector('#routeSheet[open]')||document.documentElement.classList.contains('os3-fullscreen'))return;
+ closeMenu();query.value='';query.placeholder=t('ابحث عن مشروع أو مهارة أو قسم…','Search projects, skills or sections…');find();dialog.showModal();query.focus();
+}
+$('#finderOpen').onclick=openFinder;query.oninput=find;
+dialog.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ const rows=[...results.querySelectorAll('button')],i=rows.indexOf(e.target);
+ if(e.key==='Enter'&&e.target===query){e.preventDefault();rows[0]?.click()}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();(e.key==='ArrowDown'?rows[i+1]||query:rows[i-1]||query).focus()}
+});
+dialog.onclick=e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}};
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.documentElement.classList.contains('os3-fullscreen')){e.preventDefault();openFinder()}});
+let timer;
+async function copy(value,message){
+ try{await navigator.clipboard.writeText(value);const toast=$('#notice');toast.textContent=message;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,2400)}
+ catch{window.prompt(t('انسخ النص التالي','Copy the text below'),value)}
+}
+$('#emailAddress').onclick=()=>copy($('#emailAddress').textContent,t('تم نسخ البريد','Email copied'));
+function addLink(){
+ const link=document.createElement('button');link.className='projectCopy';link.textContent=t('نسخ رابط المشروع','Copy project link');
+ link.onclick=()=>copy(location.origin+location.pathname+'#project-'+keys[lab],t('تم نسخ رابط المشروع','Project link copied'));
+ $('#labPanel .fileLink').after(link);
+}
+new MutationObserver(addLink).observe($('#labPanel'),{childList:true});addLink();
+function readLink(){
+ const i=keys.findIndex(k=>location.hash==='#project-'+k);
+ if(i>=0)project(i)
+}
+window.addEventListener('hashchange',readLink);window.addEventListener('load',readLink);
+})();
+
+function emailHint(){
+ const address=$('#emailAddress');
+ address.title=t('اضغط لنسخ البريد','Click to copy email');
+ address.setAttribute('aria-label',address.textContent+' — '+address.title);
+}
+emailHint();
+new MutationObserver(emailHint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+;(()=>{
+const mark=$('#autograph');
+if('IntersectionObserver' in window&&!reduced){
+ mark.classList.add('ready');
+ new IntersectionObserver(([e])=>mark.classList.toggle('draw',e.isIntersecting),{threshold:.45}).observe(mark);
+}
+const sheet=$('#routeSheet'),body=$('#routeBody');
+function present(brief){
+ body.replaceChildren();
+ function add(parent,type,text){const el=document.createElement(type);el.textContent=text;parent.append(el);return el}
+ add(body,'small',brief?'F5M / PROFILE':'F5M / ENGINEERING');
+ add(body,'h2',brief?t('فهد قاسم','Fahad Qasim'):t('داخل المختبر','Inside the lab')).id='routeTitle';
+ add(body,'p',brief?t('جدة · طالب علوم حاسب وتقنية معلومات · التخرج المتوقع 2027','Jeddah · Computer Science and IT student · Expected graduation 2027'):t('اختر تجربة لاستكشاف خطواتها، أو افتح ملف المشروع لمراجعة المنهجية. المحاكاة تعليمية وتعمل داخل المتصفح.','Choose a simulation or review the project method. These educational demos run in the browser.'));
+ const rows=brief?[
+ [t('المجالات المستهدفة','Areas of interest'),t('الدعم التقني والشبكات، والتدريب في الأمن السيبراني وهندسة أمن الذكاء الاصطناعي.','IT support, networking, and internships in cybersecurity and AI security engineering.')],
+ [t('الخبرة العملية','Practical background'),t('دعم المستخدمين وتشخيص أعطال الأنظمة والشبكات. أتدرّب في مختبراتي على إدارة الهويات في Active Directory وتشغيل النماذج محليًا.','User support and system and network troubleshooting. My labs cover identity management in Active Directory and running local AI models.')],
+ [t('مشروع مختار','Featured project'),t('مختبر أمن الذكاء الاصطناعي لدراسة موثوقية الإجابات وحدود صلاحيات الوكلاء.','An AI security lab exploring answer reliability and agent permissions.')]]
+ :[
+ ['AI Security Lab',t('أقارن سلوك النموذج عند إضافة سياق غير موثوق، وأراجع ما إذا كان التزم بالمهمة وحدود الصلاحيات.','Compare model behavior with untrusted context and review adherence to task and permission boundaries.')],
+ ['Ollama Local AI',t('أشغّل النموذج محليًا وأقارن جودة الإجابات وزمن الاستجابة ضمن إمكانات الجهاز.','Run a model locally and compare response quality and latency within hardware limits.')],
+ ['Active Directory Lab',t('أراجع حالة الحساب وسياسة القفل وتسلسل الأحداث لفهم سبب تعذّر تسجيل الدخول.','Examine account state, lockout policy and event timing to explain sign-in issues.')]];
+ rows.forEach(([name,desc])=>{const a=add(body,'article','');add(a,'strong',name);add(a,'p',desc)});
+ const nav=add(body,'nav','');
+ const link=(title,action)=>{add(nav,'button',title).onclick=()=>{sheet.close();action()}};
+ const demo=i=>{lab=i;renderLabs();go('os-preview')};
+ if(brief){
+ link(t('تواصل معي','Contact'),()=>go('future'));link(t('المهارات','Skills'),()=>go('skills'));link(t('المشروع','Project'),()=>demo(0))
+ }else{
+ ['AI Security','Ollama','Active Directory'].forEach((title,i)=>link(title,()=>demo(i)));
+ link(t('الطرفية','Terminal'),()=>go('terminal'))
+ }
+ sheet.showModal();sheet.scrollTop=0;
+}
+$$('[data-path]').forEach(b=>b.onclick=()=>present(b.dataset.path==='brief'));
+})();
